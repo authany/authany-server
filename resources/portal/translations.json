@@ -91,7 +91,8 @@
     "DesignScreen.configuration.authgearBranding.upgradeNow": "Contact us",
     "IntegrationsConfigurationScreen.add-on.gtm.description-rich": "Connect your container to Authany for conversion tracking, site analytics, retargeting, and more. See <DocLink>integration guide</DocLink> if you need help.",
     "ProjectWizardScreen.step1.fields.projectID.placeholder": "k7qm3xw9fa2t",
-    "UsersList.column.raw-id": "User"
+    "UsersList.column.raw-id": "User",
+    "AuthenticatorPhoneOTPMode.whatsapp.unavailable--authgearonce": "WhatsApp is not available in this edition."
   },
   "zh-CN": {
     "error.failed-to-initialize-app": "应用初始化失败，请刷新此页面重试。",
