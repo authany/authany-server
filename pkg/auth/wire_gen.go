@@ -100582,9 +100582,10 @@ func newWebAppAuthflowV2LDAPLoginHandler(p *deps.RequestProvider) http.Handler {
 		ErrorRenderer:           errorRenderer,
 	}
 	authflowV2LDAPLoginHandler := &authflowv2.AuthflowV2LDAPLoginHandler{
-		Controller:    authflowController,
-		BaseViewModel: baseViewModeler,
-		Renderer:      responseRenderer,
+		Controller:           authflowController,
+		BaseViewModel:        baseViewModeler,
+		Renderer:             responseRenderer,
+		AuthenticationConfig: authenticationConfig,
 	}
 	return authflowV2LDAPLoginHandler
 }
