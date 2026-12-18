@@ -12,7 +12,6 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"github.com/authgear/authgear-server/pkg/api/model"
-	portalconfig "github.com/authgear/authgear-server/pkg/portal/config"
 	"github.com/authgear/authgear-server/pkg/util/clock"
 	"github.com/authgear/authgear-server/pkg/util/jwtutil"
 )
@@ -66,16 +65,15 @@ func buildTestJWKSet(t *testing.T) (privateJWKSet jwk.Set, publicJWKSet jwk.Set)
 	return set, pubSet
 }
 
-const testEndpoint = "https://accounts.example.com"
+const testAudience = "https://accounts.example.com"
 
-// signToken builds and signs a JWT with the given typ header and claims,
-// issued for the project itself (aud = the project endpoint).
+// signToken builds and signs a JWT with the given typ header and claims.
 func signToken(t *testing.T, privJWKSet jwk.Set, typ string, sub string, issuedAt time.Time, expiry time.Time) string {
 	t.Helper()
-	return signTokenWithAudience(t, privJWKSet, typ, sub, issuedAt, expiry, []string{testEndpoint})
+	return signTokenWithAudience(t, privJWKSet, typ, sub, issuedAt, expiry, []string{testAudience})
 }
 
-// signTokenWithAudience is signToken with an explicit aud; nil leaves aud out.
+// signTokenWithAudience is signToken with an explicit aud; nil omits the claim.
 func signTokenWithAudience(t *testing.T, privJWKSet jwk.Set, typ string, sub string, issuedAt time.Time, expiry time.Time, aud []string) string {
 	t.Helper()
 
@@ -115,13 +113,12 @@ func TestJWTToSessionInfo(t *testing.T) {
 
 		now := time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC)
 		m := &SessionInfoMiddleware{
-			AuthgearConfig: &portalconfig.AuthgearConfig{Endpoint: testEndpoint},
-			Clock:          clock.NewMockClockAtTime(now),
+			Clock: clock.NewMockClockAtTime(now),
 		}
 
 		Convey("valid at+jwt access token returns valid session", func() {
 			token := signToken(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour))
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader(token))
 			So(info.IsValid, ShouldBeTrue)
 			So(info.UserID, ShouldEqual, "user123")
 			So(info.UserVerified, ShouldBeTrue)
@@ -130,158 +127,57 @@ func TestJWTToSessionInfo(t *testing.T) {
 
 		Convey("id_token with typ JWT is rejected", func() {
 			token := signToken(t, privJWKSet, "JWT", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour))
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader(token))
 			So(info.IsValid, ShouldBeFalse)
 		})
 
 		Convey("missing Authorization header returns invalid session", func() {
-			info := m.jwtToSessionInfo(pubJWKSet, http.Header{})
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, http.Header{})
 			So(info.IsValid, ShouldBeFalse)
 		})
 
 		Convey("malformed Authorization header returns invalid session", func() {
 			h := http.Header{}
 			h.Set("Authorization", "notabearer")
-			info := m.jwtToSessionInfo(pubJWKSet, h)
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, h)
 			So(info.IsValid, ShouldBeFalse)
 		})
 
 		Convey("expired token returns invalid session", func() {
 			token := signToken(t, privJWKSet, "at+jwt", "user123", now.Add(-2*time.Hour), now.Add(-1*time.Hour))
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader(token))
 			So(info.IsValid, ShouldBeFalse)
 		})
 
-		Convey("resource-bound token (aud = resource URI) is rejected", func() {
-			token := signTokenWithAudience(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour), []string{"https://mcp.example.com/mcp"})
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
-			So(info.IsValid, ShouldBeFalse)
-		})
-
-		Convey("token issued by another project is rejected", func() {
-			token := signTokenWithAudience(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour), []string{"https://other.example.com"})
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
-			So(info.IsValid, ShouldBeFalse)
-		})
-
-		Convey("token without aud is rejected", func() {
-			token := signTokenWithAudience(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour), nil)
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
-			So(info.IsValid, ShouldBeFalse)
-		})
-
-		Convey("aud is the endpoint origin, ignoring any path on the endpoint", func() {
-			m.AuthgearConfig = &portalconfig.AuthgearConfig{Endpoint: testEndpoint + "/"}
-			token := signToken(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour))
-			info := m.jwtToSessionInfo(pubJWKSet, makeHeader(token))
+		Convey("token whose aud contains the endpoint origin among others returns valid session", func() {
+			token := signTokenWithAudience(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour), []string{"https://other.example.com", testAudience})
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader(token))
 			So(info.IsValid, ShouldBeTrue)
+		})
+
+		Convey("token bound to another resource returns invalid session", func() {
+			token := signTokenWithAudience(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour), []string{"https://portal.example.com/api/mcp"})
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader(token))
+			So(info.IsValid, ShouldBeFalse)
+		})
+
+		Convey("token without aud returns invalid session", func() {
+			token := signTokenWithAudience(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour), nil)
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader(token))
+			So(info.IsValid, ShouldBeFalse)
+		})
+
+		Convey("opaque access token returns invalid session", func() {
+			info := m.jwtToSessionInfo(pubJWKSet, testAudience, makeHeader("Jt3dZ0vb2cA1lH8Qx7wE9rKmN4pS6uYz.dGhpcy1pcy1vcGFxdWU"))
+			So(info.IsValid, ShouldBeFalse)
 		})
 
 		Convey("token signed with a different key returns invalid session", func() {
 			// Sign with our private key but verify against an empty JWK set — no matching key.
 			emptyPubSet := jwk.NewSet()
 			token := signToken(t, privJWKSet, "at+jwt", "user123", now.Add(-1*time.Minute), now.Add(1*time.Hour))
-			info := m.jwtToSessionInfo(emptyPubSet, makeHeader(token))
+			info := m.jwtToSessionInfo(emptyPubSet, testAudience, makeHeader(token))
 			So(info.IsValid, ShouldBeFalse)
-		})
-	})
-}
-
-func signTokenWithClaims(t *testing.T, privJWKSet jwk.Set, typ string, claimValues map[string]any) string {
-	t.Helper()
-	claims := jwt.New()
-	for k, v := range claimValues {
-		_ = claims.Set(k, v)
-	}
-	privKey, _ := privJWKSet.Key(0)
-	hdr := jws.NewHeaders()
-	_ = hdr.Set("typ", typ)
-	signed, err := jwtutil.SignWithHeader(claims, hdr, jwa.RS256, privKey)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return string(signed)
-}
-
-func TestVerifyResourceAccessToken(t *testing.T) {
-	Convey("VerifyResourceAccessToken", t, func() {
-		privJWKSet, pubJWKSet := buildTestJWKSet(t)
-		simpleCache.Set(cacheKeyJWKs, pubJWKSet, 0)
-		defer simpleCache.Delete(cacheKeyJWKs)
-
-		const resource = "https://mcp.example.com/mcp"
-		now := time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC)
-		m := &SessionInfoMiddleware{
-			AuthgearConfig: &portalconfig.AuthgearConfig{Endpoint: testEndpoint},
-			Clock:          clock.NewMockClockAtTime(now),
-		}
-		claims := func(overrides map[string]any) map[string]any {
-			c := map[string]any{
-				jwt.IssuerKey:                            testEndpoint,
-				jwt.AudienceKey:                          []string{resource},
-				jwt.SubjectKey:                           "user123",
-				jwt.IssuedAtKey:                          now.Add(-1 * time.Minute).Unix(),
-				jwt.ExpirationKey:                        now.Add(5 * time.Minute).Unix(),
-				"client_id":                              "https://agent.example.com/client.json",
-				"scope":                                  "projects:read users:read",
-				string(model.ClaimUserIsAnonymous):       false,
-				string(model.ClaimUserIsVerified):        true,
-				string(model.ClaimUserCanReauthenticate): true,
-				string(model.ClaimAuthgearRoles):         []any{},
-			}
-			for k, v := range overrides {
-				if v == nil {
-					delete(c, k)
-				} else {
-					c[k] = v
-				}
-			}
-			return c
-		}
-		verify := func(token string) (*model.SessionInfo, jwt.Token, error) {
-			return m.VerifyResourceAccessToken(t.Context(), token, resource)
-		}
-
-		Convey("accepts a token issued for the resource", func() {
-			info, token, err := verify(signTokenWithClaims(t, privJWKSet, "at+jwt", claims(nil)))
-			So(err, ShouldBeNil)
-			So(info.IsValid, ShouldBeTrue)
-			So(info.UserID, ShouldEqual, "user123")
-			scope, _ := token.Get("scope")
-			So(scope, ShouldEqual, "projects:read users:read")
-		})
-
-		Convey("rejects a token issued for the project itself", func() {
-			_, _, err := verify(signTokenWithClaims(t, privJWKSet, "at+jwt", claims(map[string]any{jwt.AudienceKey: testEndpoint})))
-			So(err, ShouldNotBeNil)
-		})
-
-		Convey("rejects a token issued for another resource", func() {
-			_, _, err := verify(signTokenWithClaims(t, privJWKSet, "at+jwt", claims(map[string]any{jwt.AudienceKey: []string{"https://api.example.com"}})))
-			So(err, ShouldNotBeNil)
-		})
-
-		Convey("rejects a token from another issuer", func() {
-			_, _, err := verify(signTokenWithClaims(t, privJWKSet, "at+jwt", claims(map[string]any{jwt.IssuerKey: "https://other.example.com"})))
-			So(err, ShouldNotBeNil)
-		})
-
-		Convey("rejects an expired token", func() {
-			_, _, err := verify(signTokenWithClaims(t, privJWKSet, "at+jwt", claims(map[string]any{jwt.ExpirationKey: now.Add(-10 * time.Minute).Unix()})))
-			So(err, ShouldNotBeNil)
-		})
-
-		Convey("rejects an id_token", func() {
-			_, _, err := verify(signTokenWithClaims(t, privJWKSet, "JWT", claims(nil)))
-			So(err, ShouldNotBeNil)
-		})
-
-		Convey("rejects a token without user claims instead of panicking", func() {
-			_, _, err := verify(signTokenWithClaims(t, privJWKSet, "at+jwt", claims(map[string]any{
-				string(model.ClaimUserIsAnonymous): nil,
-				string(model.ClaimAuthgearRoles):   nil,
-			})))
-			So(err, ShouldNotBeNil)
 		})
 	})
 }
