@@ -127064,7 +127064,7 @@ func newAuthEntryPointMiddleware(p *deps.RequestProvider) httproute.Middleware {
 	return authEntryPointMiddleware
 }
 
-func newSessionMiddleware(p *deps.RequestProvider) httproute.Middleware {
+func newBaseSessionMiddleware(p *deps.RequestProvider) *session.Middleware {
 	appProvider := p.AppProvider
 	appContext := appProvider.AppContext
 	config := appContext.Config
