@@ -1,0 +1,877 @@
+# The vendor names that are allowed to stay. vendor_names.py fails on anything not listed here.
+#
+# A line without a tab is a protocol identifier: it is accepted wherever code uses it, not when a sentence
+# shows it. Ending in "*" it accepts everything starting with what precedes. Keeping or renaming these is a
+# product decision (they are the wire protocol, stored data and file names).
+#
+# A line with a tab is one accepted line, "path<TAB>line": a second occurrence, or an edit, fails again. A
+# line ending in "*" accepts every line of that path that starts with what precedes.
+#
+# Add here only what a customer cannot see. "TO FIX" is a debt list: it may shrink, not grow.
+
+# ---- protocol identifiers ----
+# HTTP headers: customers' servers and browsers see them
+x-authgear-algorithm
+x-authgear-body-signature
+x-authgear-date
+x-authgear-expires
+x-authgear-metadata
+x-authgear-page-loaded-at
+x-authgear-session-acr
+x-authgear-session-amr
+x-authgear-session-authenticated-at
+x-authgear-session-valid
+x-authgear-signature
+x-authgear-signedheaders
+x-authgear-user-anonymous
+x-authgear-user-can-reauthenticate
+x-authgear-user-id
+x-authgear-user-verified
+X-Authgear-Portal-Is-Proxied
+X-Authgear-Session-Amr
+X-Authgear-Session-Authenticated-At
+X-Authgear-Session-Valid
+X-Authgear-User-Anonymous
+X-Authgear-User-Can-Reauthenticate
+X-Authgear-User-Id
+X-Authgear-User-Roles
+X-Authgear-User-Verified
+X-Authgear-XHR
+# JWT claims and OAuth scopes: in every token and authorization request
+https://authgear.com/claims/anonymous/key_id
+https://authgear.com/claims/biometric/device_info
+https://authgear.com/claims/biometric/formatted_device_info
+https://authgear.com/claims/biometric/key_id
+https://authgear.com/claims/ldap/attributes
+https://authgear.com/claims/ldap/last_login_username
+https://authgear.com/claims/ldap/raw_attributes
+https://authgear.com/claims/ldap/raw_user_id_attribute_value
+https://authgear.com/claims/ldap/server_name
+https://authgear.com/claims/ldap/user_id_attribute_name
+https://authgear.com/claims/ldap/user_id_attribute_value
+https://authgear.com/claims/login_id/key
+https://authgear.com/claims/login_id/original_value
+https://authgear.com/claims/login_id/type
+https://authgear.com/claims/login_id/value
+https://authgear.com/claims/oauth/asserted
+https://authgear.com/claims/oauth/profile
+https://authgear.com/claims/oauth/provider_alias
+https://authgear.com/claims/oauth/provider_type
+https://authgear.com/claims/oauth/subject_id
+https://authgear.com/claims/oob_otp/email
+https://authgear.com/claims/oob_otp/phone
+https://authgear.com/claims/passkey/aaguid
+https://authgear.com/claims/passkey/credential_id
+https://authgear.com/claims/passkey/display_name
+https://authgear.com/claims/passkey/provider_name
+https://authgear.com/claims/siwe/address
+https://authgear.com/claims/siwe/chain_id
+https://authgear.com/claims/totp/display_name
+https://authgear.com/claims/user/authenticators
+https://authgear.com/claims/user/can_reauthenticate
+https://authgear.com/claims/user/identities
+https://authgear.com/claims/user/is_anonymous
+https://authgear.com/claims/user/is_verified
+https://authgear.com/claims/user/recovery_code_enabled
+https://authgear.com/claims/user/roles
+https://authgear.com/scopes/full-access
+https://authgear.com/scopes/full-userinfo
+https://authgear.com/scopes/pre-authenticated-url
+# OAuth grant, response and token types, and request JWT media types
+urn:authgear:params:oauth:grant-type:anonymous-request
+urn:authgear:params:oauth:grant-type:app2app-request
+urn:authgear:params:oauth:grant-type:biometric-request
+urn:authgear:params:oauth:grant-type:id-token
+urn:authgear:params:oauth:grant-type:settings-action
+urn:authgear:params:oauth:response-type:pre-authenticated-url
+urn:authgear:params:oauth:response-type:settings-action
+urn:authgear:params:oauth:token-type:pre-authenticated-url-token
+vnd.authgear.anonymous-request
+vnd.authgear.app2app-request
+vnd.authgear.biometric-request
+# Cookies and web storage keys (browser developer tools)
+authgear_web_session
+authgear_sdk_device_id
+authgear_sdk_user_id
+authgear.passkey.webview_check
+authgear-onboarding-survey-v2
+authgear-portal-appearance
+# Analytics attributes and event names in the page source
+data-authgear-event
+authgear.button.*
+ag.v2.customevent
+ag.v2.identify
+ag.v2.reset
+# Static file and CSS class names (page source, network tab, custom UI)
+authgear-authflowv2-dark-theme.css
+authgear-authflowv2-light-theme.css
+authgear-dark-theme.css
+authgear-light-theme.css
+static/authgear-authflowv2-dark-theme.css
+static/authgear-authflowv2-light-theme.css
+static/authgear-dark-theme.css
+static/authgear-light-theme.css
+authgear-icons
+authgear-icons-passkey::before
+authgear-icons.css
+authgear-icons.eot
+authgear-icons.svg
+authgear-icons.ttf
+authgear-icons.woff
+authgear-icons.woff2
+icons/authgear-icons.css
+authgear-portal-icons
+authgear-portal-icons-passkey
+authgear-portal-icons-passkey::before
+authgear-portal-icons.css
+authgear-portal-icons.eot
+authgear-portal-icons.svg
+authgear-portal-icons.ttf
+authgear-portal-icons.woff
+authgear-portal-icons.woff2
+icons/authgear-portal-icons.css
+ag_brand_logo.svg
+img/ag_brand_logo.svg
+authgear_logo.svg
+# URI schemes and app identifiers stored in project data
+authgeardeno
+authgeardeno:*
+authgearimages
+authgeardev
+# SDK and Deno hook packages, as developers type them
+@authgear/web
+authgear-sdk-js
+https://deno.land/x/authgear_deno_hook
+https://raw.githubusercontent.com/authgear/authgear_deno_hook
+# DNS TXT record a customer adds to verify a custom domain
+authgear-verification
+# Configuration file names (operators; also named in some messages)
+authgear.yaml
+authgear.secrets.yaml
+authgear.features.yaml
+authgear.features
+var/authgear.yaml
+var/authgear.secrets.yaml
+var/authgear.features.yaml
+# Environment variables, internal JSON fields and wiring (operators, developer tools)
+AUTHGEAR
+AUTHGEARDEBUG_DATABASE_CONNECTION_WAIT_TIME_TIMEOUT_MILLISECONDS
+AUTHGEARLITE
+AUTHGEARONCE
+AUTHGEAR_APP_ID
+AUTHGEAR_WEB_SDK_SESSION_TYPE
+SHARED_AUTHGEAR_ENDPOINT
+SITEADMIN_AUTHGEAR
+SITEADMIN_AUTHGEAR_APP_ID
+SITEADMIN_AUTHGEAR_CLIENT_ID
+SITEADMIN_AUTHGEAR_ENDPOINT
+CMD_AUTHGEAR
+AuthgearConfig
+SharedAuthgearEndpoint
+authgearAppID
+authgearClientID
+authgearClientId
+authgearEndpoint
+authgearOnceLicenseExpireAt
+authgearOnceLicenseKey
+authgearOnceLicenseeEmail
+authgearRedirectUri
+authgearWebSDKSessionType
+isAuthgearOnce
+# Metrics, log attributes, Go module paths and internal service names (operators only)
+authgear.authflow_session.creation.count
+authgear.client_id
+authgear.csrf.request.count
+authgear.deno.run.count
+authgear.email.request.count
+authgear.error.count
+authgear.fraud_protection.warning.count
+authgear.http.request.count
+authgear.oauth_access_token.refresh.count
+authgear.oauth_authorization_code.consumption.count
+authgear.oauth_authorization_code.creation.count
+authgear.oauth_session.creation.count
+authgear.project_id
+authgear.saml_session.creation.count
+authgear.sec_fetch_csrf.request.count
+authgear.sec_fetch_csrf.unmatched.count
+authgear.signup.count
+authgear.sms.request.count
+authgear.web_session.creation.count
+authgear.webhook.blocking.count
+authgear.webhook.non_blocking.count
+authgear.whatsapp.request.count
+__authgear_skip_logging
+__authgear_skip_stacktrace
+github.com/authgear/authgear-server*
+github.com/authgear/iamsmart
+authgear.com/app-id
+authgear.com/domain-id
+authgear.ts
+authgear-admin
+authgear-admin-internal
+authgear-audit-log
+authgear-images
+authgear-images-internal
+authgear-main
+authgear-main-internal
+authgear-portal-apply-domain-resources
+authgear-portal-internal
+authgear-portal-siteadmin
+authgear-portal-siteadmin-internal
+authgear-resolver
+authgear-resolver-internal
+
+# ---- TO FIX: visible to end users: the terms and privacy links of every project created in the console ----
+pkg/portal/service/app.go	const DefaultTermsOfServiceLink string = "https://www.authgear.com/terms"
+pkg/portal/service/app.go	const DefaultPrivacyPolicyLink string = "https://www.authgear.com/data-privacy"
+
+# ---- TO FIX: visible to console users: mobile menu links, test e-mail subject, GraphiQL, example query, browser console ----
+authui/src/authflowv2/botprotection/cloudflareTurnstile.ts	`Cloudflare Turnstile failed with error code "${errCode}". Authgear parsed it as "${parsedError}".`
+pkg/admin/transport/handler_graphql.go	Title: "GraphiQL: Admin API - Authgear",
+pkg/portal/service/audit_actor_client.go	return "", errors.New("portal's Authgear project has no database credentials")
+pkg/portal/smtp/service.go	message.SetHeader("Subject", "[Test] Authgear email")
+pkg/portal/transport/graphql_handler.go	Title: "GraphiQL: Portal - Authgear",
+portal/src/ScreenNav.tsx	const url = new URL("https://www.authgear.com/schedule-demo");
+portal/src/ScreenNav.tsx	href="https://docs.authgear.com/"
+portal/src/graphql/portal/AdminAPIConfigurationScreen.tsx	const EXAMPLE_QUERY = `# The Authgear Admin API follows GraphQL Cursor Connections Specification to handle pagination of results.
+portal/src/graphql/portal/Authenticated.tsx	console.info("authgear: sessionType = %s", options.sessionType);
+
+# ---- TO FIX: visible to developers who integrate: Admin API schema descriptions, OAuth errors, User-Agent ----
+pkg/admin/graphql/group.go	Description: "Authgear group",
+pkg/admin/graphql/resource.go	Description: "Authgear resource",
+pkg/admin/graphql/role.go	Description: "Authgear role",
+pkg/admin/graphql/scope.go	Description: "Authgear scope",
+pkg/admin/graphql/user.go	Description: "Authgear user",
+pkg/lib/cimd/fetcher.go	req.Header.Set("User-Agent", "Authgear")
+pkg/lib/cimd/logo_fetcher.go	req.Header.Set("User-Agent", "Authgear")
+pkg/lib/oauth/handler/handler_authz.go	return "", nil, nil, protocol.NewError("invalid_target", "resource URI must not be a prefixed by authgear endpoint")
+pkg/lib/oauth/handler/handler_token.go	return nil, protocol.NewError("invalid_target", "resource URI must not be a prefixed by authgear endpoint")
+pkg/lib/oauth/handler/resource_access_policy.go	return "", nil, protocol.NewError("invalid_target", "resource URI must not be a prefixed by authgear endpoint")
+pkg/portal/graphql/app.go	Description: "Authgear app",
+
+# ---- TO FIX: visible to MCP clients once the portal MCP server is enabled ----
+pkg/portal/mcp/errors.go	return "authgear.yaml has changed since it was read. Call get_project_config again and reapply your edit to the new config.", true
+pkg/portal/mcp/instructions.go	docsURL = "https://docs.authgear.com/llms.txt"
+pkg/portal/mcp/instructions.go	specsListURL = "https://api.github.com/repos/authgear/authgear-server/contents/docs/specs"
+pkg/portal/mcp/instructions.go	specsFileURL = "https://raw.githubusercontent.com/authgear/authgear-server/main/docs/specs/<file>.md"
+pkg/portal/mcp/instructions.go	lookUpSources = "the Authgear documentation (" + docsURL + "; append .md to a page URL to read it as Markdown) …#a351b53a24
+pkg/portal/mcp/instructions.go	const documentation = "Before you explain, recommend or change a setting, look it up in " + lookUpSources + ". …#66f7c93228
+pkg/portal/mcp/instructions.go	const instructions = `An Authgear project is configured by its authgear.yaml. To change it, call get_project_c …#7b13c3b17a
+pkg/portal/mcp/instructions.go	Before you explain, recommend or change any authgear.yaml setting, look it up in the Authgear documentation or …#2012772938
+pkg/portal/mcp/instructions.go	- Authgear documentation. If you have the Authgear Docs MCP server (https://docs.authgear.com/~gitbook/mcp), u …#303a2b93b5
+pkg/portal/mcp/instructions.go	- Authgear specifications. They describe authgear.yaml keys precisely. List the files at ` + specsListURL + `, …#1b024fd2b2
+pkg/portal/mcp/scope.go	ScopeProjectsRead: "View your Authgear projects and their configuration",
+pkg/portal/mcp/scope.go	ScopeProjectsWrite: "Change the configuration of your Authgear projects",
+pkg/portal/mcp/server.go	Name: "authgear-portal",
+pkg/portal/mcp/tools.go	Description: "List the Authgear projects you collaborate on, sorted by project ID.",
+pkg/portal/mcp/tools.go	Description: "Read a project's authgear.yaml as stored, with the checksum needed to update it. " + documentation,
+pkg/portal/mcp/tools.go	Description: "Replace a project's authgear.yaml. config is the complete new file; checksum is from the get_pro …#5a49b0c2e3
+pkg/portal/mcp/tools.go	Config string `json:"config" jsonschema:"The complete new authgear.yaml, as YAML text"`
+
+# ---- PROTOCOL NAMES IN COPY: SDK packages, header names and configuration file names quoted in help texts ----
+console:en	CreateOAuthClientScreen.framework.angular.description = SPA, uses authgear-sdk-js
+console:en	CreateOAuthClientScreen.framework.nextjs.description = SPA/SSR, uses authgear-sdk-nextjs
+console:en	CreateOAuthClientScreen.framework.react.description = SPA, uses authgear-sdk-js
+console:en	CreateOAuthClientScreen.framework.vue.description = SPA, uses authgear-sdk-js
+console:en	EditOAuthClientForm.post-logout-redirect-uris.spa.description = Post Logout Redirect URIs are not needed for t …#4dbfa734d2
+console:en	EditOAuthClientFormFrameworkQuickStart.snippet.description = After nginx forwards the request, your backend ca …#692529852c
+console:en	HookConfigurationScreen.signature.description = Each webhook event request is signed with a secret key. You mu …#145ad257a9
+console:en	SMSProviderConfigurationScreen.form.webhook.signatureKey.description = Each webhook event request includes a s …#800bd9fac8
+console:zh-CN	CreateOAuthClientScreen.framework.angular.description = SPA，使用 authgear-sdk-js
+console:zh-CN	CreateOAuthClientScreen.framework.nextjs.description = SPA/SSR，使用 authgear-sdk-nextjs
+console:zh-CN	CreateOAuthClientScreen.framework.react.description = SPA，使用 authgear-sdk-js
+console:zh-CN	CreateOAuthClientScreen.framework.vue.description = SPA，使用 authgear-sdk-js
+console:zh-CN	EditOAuthClientForm.post-logout-redirect-uris.spa.description = Web SDK @authgear/web 2.0.0 及以上版本不需要设置退出登录后重定向 URI。旧版本 SDK 中，用户退出登录后会被重定向到这些路径，URI 必须先在此处加入白名单。
+console:zh-CN	EditOAuthClientFormFrameworkQuickStart.snippet.description = nginx 转发请求后，您的后端可以从 x-authgear-* 请求头中读取用户会话。
+console:zh-CN	HookConfigurationScreen.signature.description = 每个 Webhook 事件请求都会用密钥签名。您必须校验签名，以确保请求确实来自 Authany。签名是对请求体做 HMAC …#805c2dde0b
+console:zh-CN	SMSProviderConfigurationScreen.form.webhook.signatureKey.description = 每个 Webhook 事件请求都带有签名，用于确认请求来自 Authany。签 …#4b3c6e1557
+pkg/admin/graphql/access_policy.go	Description: "When true, any client declared in authgear.yaml with a first-party application type (spa, tradit …#9688182be9
+pkg/admin/graphql/access_policy.go	Description: "When true, any third_party_app client declared in authgear.yaml may access this Resource or Scope without a per-client association.",
+pkg/admin/graphql/oauth_client.go	Description: "A client that exists outside authgear.yaml: DCR-registered or CIMD-resolved.",
+pkg/admin/graphql/query.go	Description: "Clients that exist outside authgear.yaml: DCR-registered and CIMD-resolved clients.",
+pkg/admin/graphql/query.go	Description: "Restrict the listing, and its totalCount, to clients from this source. Omit for every dynamic cl …#48cd14d97e
+pkg/portal/graphql/app.go	Description: "The content of authgear.secrets.yaml",
+pkg/portal/graphql/app.go	return nil, errors.New("direct access on authgear.secrets.yaml is disallowed")
+pkg/portal/graphql/app_mutation.go	Description: "authgear.yaml in JSON.",
+pkg/portal/graphql/app_mutation.go	return nil, errors.New("direct update on authgear.secrets.yaml is disallowed")
+pkg/util/httpsigning/httpsigning.go	return InvalidSignatureQueryParam.New("invalid x-authgear-signature")
+pkg/util/httpsigning/httpsigning.go	return InvalidSignatureQueryParam.New("invalid x-authgear-date")
+pkg/util/httpsigning/httpsigning.go	return InvalidSignatureQueryParam.New("invalid x-authgear-expires")
+
+# ---- PROTOCOL: values stored or sent to customers' systems (log streaming fields, provider ids, key prefixes) ----
+cmd/authgear/cmd/cmddatabase/database.go	EmbedFSRoot: "migrations/authgear",
+cmd/authgear/cmd/cmddatabase/database.go	OutputPathRelativeToWorkingDirectory: "./cmd/authgear/cmd/cmddatabase/migrations/authgear",
+cmd/authgear/cmd/cmddatabase/migrations/authgear/20260925120000-add_oauth_authorization_scopes_by_resources.sql	SELECT 'authgear' AS key, jsonb_agg(t.scope ORDER BY t.ord) AS scopes
+cmd/authgear/cmd/cmddatabase/migrations/authgear/20260925120000-add_oauth_authorization_scopes_by_resources.sql	UPDATE _auth_oauth_authorization SET scopes = COALESCE(scopes_by_resources->'authgear', '[]'::jsonb);
+pkg/lib/config/messaging_sms_gateway.go	"enum": ["environment_variable", "authgear.secrets.yaml"]
+pkg/lib/config/messaging_sms_gateway.go	"properties": { "use_config_from": { "const": "authgear.secrets.yaml" } },
+pkg/lib/config/telemetry.go	c.Service = "authgear"
+pkg/lib/config/telemetry.go	c.Source = "authgear"
+pkg/lib/config/telemetry.go	c.AppName = "authgear"
+pkg/lib/config/telemetry.go	c.StructuredDataID = "authgear"
+pkg/lib/oauth/authz.go	const AuthorizationProjectScopesKey = "authgear"
+pkg/lib/oauth/login_hint.go	const loginHintPrefix = "https://authgear.com/login_hint?"
+pkg/lib/resourcescope/formats.go	if strings.HasPrefix(scope, "https://authgear.com") {
+pkg/lib/telemetry/auditlogstreaming/datadog.go	Authgear datadogAuthgear `json:"authgear"`
+pkg/util/rolesgroupsutil/format.go	var KeyReservedPrefix = "authgear:"
+pkg/util/validation/formats.go	return errors.New("authgearimages URI does not have host")
+pkg/util/validation/formats.go	return fmt.Errorf("authgeardeno URI does not have host")
+portal/src/graphql/portal/SMSProviderConfigurationScreen.tsx	Authgear = "authgear",
+portal/src/graphql/portal/SMTPConfigurationScreen.tsx	Authgear = "authgear",
+
+# ---- HIDDEN: built-in templates and translations the deployment overlays replace, and their build sources ----
+resources/authgear/templates/de/messages/translation.json	UsageAlert = *
+resources/authgear/templates/de/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/de/messages/usage_alert_email.html	*
+resources/authgear/templates/de/messages/usage_alert_email.mjml	*
+resources/authgear/templates/de/messages/usage_alert_email.txt	*
+resources/authgear/templates/de/translation.json	app.name = *
+resources/authgear/templates/de/translation.json	sms.default.sender = *
+resources/authgear/templates/de/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/de/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/de/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/de/translation.json	v2.error.unknown = *
+resources/authgear/templates/de/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/de/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/de/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/de/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/de/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/el/messages/translation.json	UsageAlert = *
+resources/authgear/templates/el/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/el/messages/usage_alert_email.html	*
+resources/authgear/templates/el/messages/usage_alert_email.mjml	*
+resources/authgear/templates/el/messages/usage_alert_email.txt	*
+resources/authgear/templates/el/translation.json	app.name = *
+resources/authgear/templates/el/translation.json	sms.default.sender = *
+resources/authgear/templates/el/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/el/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/el/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/el/translation.json	v2.error.unknown = *
+resources/authgear/templates/el/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/el/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/el/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/el/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/el/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/en/messages/translation.json	UsageAlert = *
+resources/authgear/templates/en/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/en/messages/usage_alert_email.html	*
+resources/authgear/templates/en/messages/usage_alert_email.mjml	*
+resources/authgear/templates/en/messages/usage_alert_email.txt	*
+resources/authgear/templates/en/translation.json	app.name = *
+resources/authgear/templates/en/translation.json	sms.default.sender = *
+resources/authgear/templates/en/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/en/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/en/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/en/translation.json	v2.error.unknown = *
+resources/authgear/templates/en/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/en/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/en/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/en/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/en/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/en/web/app_not_found.html	*
+resources/authgear/templates/en/web/authflowv2/__watermark.html	*
+resources/authgear/templates/es-419/messages/translation.json	UsageAlert = *
+resources/authgear/templates/es-419/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/es-419/messages/usage_alert_email.html	*
+resources/authgear/templates/es-419/messages/usage_alert_email.mjml	*
+resources/authgear/templates/es-419/messages/usage_alert_email.txt	*
+resources/authgear/templates/es-419/translation.json	app.name = *
+resources/authgear/templates/es-419/translation.json	sms.default.sender = *
+resources/authgear/templates/es-419/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/es-419/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/es-419/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/es-419/translation.json	v2.error.unknown = *
+resources/authgear/templates/es-419/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/es-419/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/es-419/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/es-419/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/es-419/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/es-ES/messages/translation.json	UsageAlert = *
+resources/authgear/templates/es-ES/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/es-ES/messages/usage_alert_email.html	*
+resources/authgear/templates/es-ES/messages/usage_alert_email.mjml	*
+resources/authgear/templates/es-ES/messages/usage_alert_email.txt	*
+resources/authgear/templates/es-ES/translation.json	app.name = *
+resources/authgear/templates/es-ES/translation.json	sms.default.sender = *
+resources/authgear/templates/es-ES/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/es-ES/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/es-ES/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/es-ES/translation.json	v2.error.unknown = *
+resources/authgear/templates/es-ES/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/es-ES/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/es-ES/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/es-ES/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/es-ES/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/es/messages/translation.json	UsageAlert = *
+resources/authgear/templates/es/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/es/messages/usage_alert_email.html	*
+resources/authgear/templates/es/messages/usage_alert_email.mjml	*
+resources/authgear/templates/es/messages/usage_alert_email.txt	*
+resources/authgear/templates/es/translation.json	app.name = *
+resources/authgear/templates/es/translation.json	sms.default.sender = *
+resources/authgear/templates/es/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/es/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/es/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/es/translation.json	v2.error.unknown = *
+resources/authgear/templates/es/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/es/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/es/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/es/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/es/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/fil/messages/translation.json	UsageAlert = *
+resources/authgear/templates/fil/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/fil/messages/usage_alert_email.html	*
+resources/authgear/templates/fil/messages/usage_alert_email.mjml	*
+resources/authgear/templates/fil/messages/usage_alert_email.txt	*
+resources/authgear/templates/fil/translation.json	app.name = *
+resources/authgear/templates/fil/translation.json	sms.default.sender = *
+resources/authgear/templates/fil/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/fil/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/fil/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/fil/translation.json	v2.error.unknown = *
+resources/authgear/templates/fil/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/fil/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/fil/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/fil/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/fil/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/fr/messages/translation.json	UsageAlert = *
+resources/authgear/templates/fr/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/fr/messages/usage_alert_email.html	*
+resources/authgear/templates/fr/messages/usage_alert_email.mjml	*
+resources/authgear/templates/fr/messages/usage_alert_email.txt	*
+resources/authgear/templates/fr/translation.json	app.name = *
+resources/authgear/templates/fr/translation.json	sms.default.sender = *
+resources/authgear/templates/fr/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/fr/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/fr/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/fr/translation.json	v2.error.unknown = *
+resources/authgear/templates/fr/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/fr/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/fr/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/fr/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/fr/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/id/messages/translation.json	UsageAlert = *
+resources/authgear/templates/id/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/id/messages/usage_alert_email.html	*
+resources/authgear/templates/id/messages/usage_alert_email.mjml	*
+resources/authgear/templates/id/messages/usage_alert_email.txt	*
+resources/authgear/templates/id/translation.json	app.name = *
+resources/authgear/templates/id/translation.json	sms.default.sender = *
+resources/authgear/templates/id/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/id/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/id/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/id/translation.json	v2.error.unknown = *
+resources/authgear/templates/id/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/id/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/id/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/id/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/id/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/it/messages/translation.json	UsageAlert = *
+resources/authgear/templates/it/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/it/messages/usage_alert_email.html	*
+resources/authgear/templates/it/messages/usage_alert_email.mjml	*
+resources/authgear/templates/it/messages/usage_alert_email.txt	*
+resources/authgear/templates/it/translation.json	app.name = *
+resources/authgear/templates/it/translation.json	sms.default.sender = *
+resources/authgear/templates/it/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/it/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/it/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/it/translation.json	v2.error.unknown = *
+resources/authgear/templates/it/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/it/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/it/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/it/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/it/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/ja/messages/translation.json	UsageAlert = *
+resources/authgear/templates/ja/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/ja/messages/usage_alert_email.html	*
+resources/authgear/templates/ja/messages/usage_alert_email.mjml	*
+resources/authgear/templates/ja/messages/usage_alert_email.txt	*
+resources/authgear/templates/ja/translation.json	app.name = *
+resources/authgear/templates/ja/translation.json	sms.default.sender = *
+resources/authgear/templates/ja/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/ja/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/ja/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/ja/translation.json	v2.error.unknown = *
+resources/authgear/templates/ja/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/ja/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/ja/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/ja/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/ja/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/ko/messages/translation.json	UsageAlert = *
+resources/authgear/templates/ko/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/ko/messages/usage_alert_email.html	*
+resources/authgear/templates/ko/messages/usage_alert_email.mjml	*
+resources/authgear/templates/ko/messages/usage_alert_email.txt	*
+resources/authgear/templates/ko/translation.json	app.name = *
+resources/authgear/templates/ko/translation.json	sms.default.sender = *
+resources/authgear/templates/ko/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/ko/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/ko/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/ko/translation.json	v2.error.unknown = *
+resources/authgear/templates/ko/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/ko/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/ko/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/ko/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/ko/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/ms/messages/translation.json	UsageAlert = *
+resources/authgear/templates/ms/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/ms/messages/usage_alert_email.html	*
+resources/authgear/templates/ms/messages/usage_alert_email.mjml	*
+resources/authgear/templates/ms/messages/usage_alert_email.txt	*
+resources/authgear/templates/ms/translation.json	app.name = *
+resources/authgear/templates/ms/translation.json	sms.default.sender = *
+resources/authgear/templates/ms/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/ms/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/ms/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/ms/translation.json	v2.error.unknown = *
+resources/authgear/templates/ms/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/ms/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/ms/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/ms/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/ms/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/nl/messages/translation.json	UsageAlert = *
+resources/authgear/templates/nl/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/nl/messages/usage_alert_email.html	*
+resources/authgear/templates/nl/messages/usage_alert_email.mjml	*
+resources/authgear/templates/nl/messages/usage_alert_email.txt	*
+resources/authgear/templates/nl/translation.json	app.name = *
+resources/authgear/templates/nl/translation.json	sms.default.sender = *
+resources/authgear/templates/nl/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/nl/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/nl/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/nl/translation.json	v2.error.unknown = *
+resources/authgear/templates/nl/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/nl/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/nl/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/nl/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/nl/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/pl/messages/translation.json	UsageAlert = *
+resources/authgear/templates/pl/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/pl/messages/usage_alert_email.html	*
+resources/authgear/templates/pl/messages/usage_alert_email.mjml	*
+resources/authgear/templates/pl/messages/usage_alert_email.txt	*
+resources/authgear/templates/pl/translation.json	app.name = *
+resources/authgear/templates/pl/translation.json	sms.default.sender = *
+resources/authgear/templates/pl/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/pl/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/pl/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/pl/translation.json	v2.error.unknown = *
+resources/authgear/templates/pl/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/pl/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/pl/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/pl/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/pl/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/pt-BR/messages/translation.json	UsageAlert = *
+resources/authgear/templates/pt-BR/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/pt-BR/messages/usage_alert_email.html	*
+resources/authgear/templates/pt-BR/messages/usage_alert_email.mjml	*
+resources/authgear/templates/pt-BR/messages/usage_alert_email.txt	*
+resources/authgear/templates/pt-BR/translation.json	app.name = *
+resources/authgear/templates/pt-BR/translation.json	sms.default.sender = *
+resources/authgear/templates/pt-BR/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/pt-BR/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/pt-BR/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/pt-BR/translation.json	v2.error.unknown = *
+resources/authgear/templates/pt-BR/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/pt-BR/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/pt-BR/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/pt-BR/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/pt-BR/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/pt-PT/messages/translation.json	UsageAlert = *
+resources/authgear/templates/pt-PT/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/pt-PT/messages/usage_alert_email.html	*
+resources/authgear/templates/pt-PT/messages/usage_alert_email.mjml	*
+resources/authgear/templates/pt-PT/messages/usage_alert_email.txt	*
+resources/authgear/templates/pt-PT/translation.json	app.name = *
+resources/authgear/templates/pt-PT/translation.json	sms.default.sender = *
+resources/authgear/templates/pt-PT/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/pt-PT/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/pt-PT/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/pt-PT/translation.json	v2.error.unknown = *
+resources/authgear/templates/pt-PT/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/pt-PT/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/pt-PT/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/pt-PT/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/pt-PT/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/pt/messages/translation.json	UsageAlert = *
+resources/authgear/templates/pt/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/pt/messages/usage_alert_email.html	*
+resources/authgear/templates/pt/messages/usage_alert_email.mjml	*
+resources/authgear/templates/pt/messages/usage_alert_email.txt	*
+resources/authgear/templates/pt/translation.json	app.name = *
+resources/authgear/templates/pt/translation.json	sms.default.sender = *
+resources/authgear/templates/pt/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/pt/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/pt/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/pt/translation.json	v2.error.unknown = *
+resources/authgear/templates/pt/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/pt/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/pt/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/pt/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/pt/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/th/messages/translation.json	UsageAlert = *
+resources/authgear/templates/th/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/th/messages/usage_alert_email.html	*
+resources/authgear/templates/th/messages/usage_alert_email.mjml	*
+resources/authgear/templates/th/messages/usage_alert_email.txt	*
+resources/authgear/templates/th/translation.json	app.name = *
+resources/authgear/templates/th/translation.json	sms.default.sender = *
+resources/authgear/templates/th/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/th/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/th/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/th/translation.json	v2.error.unknown = *
+resources/authgear/templates/th/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/th/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/th/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/th/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/th/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/vi/messages/translation.json	UsageAlert = *
+resources/authgear/templates/vi/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/vi/messages/usage_alert_email.html	*
+resources/authgear/templates/vi/messages/usage_alert_email.mjml	*
+resources/authgear/templates/vi/messages/usage_alert_email.txt	*
+resources/authgear/templates/vi/translation.json	app.name = *
+resources/authgear/templates/vi/translation.json	sms.default.sender = *
+resources/authgear/templates/vi/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/vi/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/vi/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/vi/translation.json	v2.error.unknown = *
+resources/authgear/templates/vi/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/vi/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/vi/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/vi/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/vi/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/zh-CN/messages/translation.json	UsageAlert = *
+resources/authgear/templates/zh-CN/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/zh-CN/messages/usage_alert_email.html	*
+resources/authgear/templates/zh-CN/messages/usage_alert_email.mjml	*
+resources/authgear/templates/zh-CN/messages/usage_alert_email.txt	*
+resources/authgear/templates/zh-CN/translation.json	app.name = *
+resources/authgear/templates/zh-CN/translation.json	sms.default.sender = *
+resources/authgear/templates/zh-CN/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/zh-CN/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/zh-CN/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/zh-CN/translation.json	v2.error.unknown = *
+resources/authgear/templates/zh-CN/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/zh-CN/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/zh-CN/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/zh-CN/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/zh-CN/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/zh-HK/messages/translation.json	UsageAlert = *
+resources/authgear/templates/zh-HK/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/zh-HK/messages/usage_alert_email.html	*
+resources/authgear/templates/zh-HK/messages/usage_alert_email.mjml	*
+resources/authgear/templates/zh-HK/messages/usage_alert_email.txt	*
+resources/authgear/templates/zh-HK/translation.json	app.name = *
+resources/authgear/templates/zh-HK/translation.json	sms.default.sender = *
+resources/authgear/templates/zh-HK/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/zh-HK/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/zh-HK/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/zh-HK/translation.json	v2.error.unknown = *
+resources/authgear/templates/zh-HK/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/zh-HK/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/zh-HK/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/zh-HK/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/zh-HK/translation.json	v2.page.tester.default.back-button-label = *
+resources/authgear/templates/zh-TW/messages/translation.json	UsageAlert = *
+resources/authgear/templates/zh-TW/messages/translation.json	UsageAlertTXT = *
+resources/authgear/templates/zh-TW/messages/usage_alert_email.html	*
+resources/authgear/templates/zh-TW/messages/usage_alert_email.mjml	*
+resources/authgear/templates/zh-TW/messages/usage_alert_email.txt	*
+resources/authgear/templates/zh-TW/translation.json	app.name = *
+resources/authgear/templates/zh-TW/translation.json	sms.default.sender = *
+resources/authgear/templates/zh-TW/translation.json	v2.error.developer-email-required = *
+resources/authgear/templates/zh-TW/translation.json	v2.error.developer-reauthentication = *
+resources/authgear/templates/zh-TW/translation.json	v2.error.hook-invalid-response = *
+resources/authgear/templates/zh-TW/translation.json	v2.error.unknown = *
+resources/authgear/templates/zh-TW/translation.json	v2.page.consent.default.client-hostname-desc = *
+resources/authgear/templates/zh-TW/translation.json	v2.page.oauth-provider-demo-credential.default.description = *
+resources/authgear/templates/zh-TW/translation.json	v2.page.oauth-provider-missing-credential.default.developer-warning = *
+resources/authgear/templates/zh-TW/translation.json	v2.page.settings-authorized-apps.default.remove-authorization-dialog-description = *
+resources/authgear/templates/zh-TW/translation.json	v2.page.tester.default.back-button-label = *
+resources/portal/templates/en/messages/collaborator_invitation_email.html	*
+resources/portal/templates/en/messages/collaborator_invitation_email.mjml	*
+resources/portal/templates/en/messages/collaborator_invitation_email.txt	*
+
+# ---- HIDDEN: links ExternalLink shows as plain text or re-points at docs.authany.com; starter kit not rendered ----
+portal/src/ExternalLink.tsx	/^(https?:\/\/([a-z0-9-]+\.)*authgear\.com(\/|$)|https?:\/\/discord\.gg\/|https?:\/\/github\.com\/authgear(\/|$)|mailto:[^@\s]+@authgear\.com)/i;
+portal/src/error/parse.ts	{ href: "https://docs.authgear.com/customization/events-hooks" },
+portal/src/graphql/adminapi/UserDetailsAccountSecurity.tsx	"authgear-portal-icons authgear-portal-icons-passkey"
+portal/src/graphql/portal/CreateOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/backend-api/nginx";
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	const sessionValid = req.headers["x-authgear-session-valid"];
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	const userId = req.headers["x-authgear-user-id"];
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	if request.headers.get("X-Authgear-Session-Valid") != "true":
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	return f"Hello, {request.headers.get('X-Authgear-User-Id')}"`,
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	if ($request->header('X-Authgear-Session-Valid') !== 'true') {
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	return 'Hello, ' . $request->header('X-Authgear-User-Id');
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	@RequestHeader(value = "X-Authgear-Session-Valid", required = false) String sessionValid,
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	@RequestHeader(value = "X-Authgear-User-Id", required = false) String userId
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	var sessionValid = Request.Headers["X-Authgear-Session-Valid"].ToString();
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	var userId = Request.Headers["X-Authgear-User-Id"].ToString();
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	const DOCS = "https://docs.authgear.com/get-started";
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "VITE_AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "VITE_AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "VITE_AUTHGEAR_REDIRECT_URL", token: "redirectURI" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-react",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-react/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/tutorials/spa/react",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-vue",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-vue/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/tutorials/spa/vue",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-nextjs",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-nextjs/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_REDIRECT_URI", token: "redirectURI" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/regular-web-app/nextjs",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-angular",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-angular/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "NG_APP_AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "NG_APP_AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/single-page-app/angular",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-spa-js",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-spa-js/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/single-page-app/website",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-react-native",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-react-native/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	redirectURIs: ["com.authgear.example.rn://host/path"],
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_REDIRECT_URI", token: "redirectURI" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://docs.authgear.com/get-started/native-mobile-app/react-native",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-android",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-android/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	redirectURIs: ["com.example.authgeardemo://host/path"],
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	fileName: "app/src/main/java/com/example/authgeardemo/Constants.kt",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "AUTHGEAR_REDIRECT_URI", token: "redirectURI" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/native-mobile-app/android",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-ios",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-ios/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	redirectURIs: ["com.example.authgeardemo://host/path"],
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/native-mobile-app/ios",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear_example_flutter",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear_example_flutter/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	redirectURIs: ["com.example.authgeardemo.flutter://host/path"],
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/native-mobile-app/flutter",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	repoUrl: "https://github.com/authgear/authgear-example-ionic",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://github.com/authgear/authgear-example-ionic/archive/refs/heads/main.zip",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"com.authgear.example.capacitor://host/path",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "VITE_AUTHGEAR_CLIENT_ID", token: "clientID" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	{ key: "VITE_AUTHGEAR_ENDPOINT", token: "endpoint" },
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	guideUrl: "https://docs.authgear.com/get-started/native-mobile-app/ionic",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	docLink: "https://docs.authgear.com/get-started/backend-api/nginx",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://docs.authgear.com/get-started/oidc-provider",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	"https://docs.authgear.com/get-started/regular-web-app",
+portal/src/graphql/portal/CreateOAuthClientScreen/frameworks.ts	docLink: framework?.docLink ?? "https://docs.authgear.com/",
+portal/src/graphql/portal/CustomTextConfigurationScreen.tsx	href={`https://github.com/authgear/authgear-server/blob/${gitCommitHash}/resources/authgear/templates/${translationSheetLanguage}/translation.json`}
+portal/src/graphql/portal/EditOAuthClientFormFrameworkQuickStart.tsx	"openid offline_access https://authgear.com/scopes/full-userinfo";
+portal/src/graphql/portal/EditOAuthClientFormFrameworkQuickStart.tsx	const OIDC_DOCS_URL = "https://docs.authgear.com/get-started/oidc-provider";
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/single-page-app/react",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/single-page-app/vue",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/single-page-app/angular",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/single-page-app/website",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/single-page-app/website",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/native-mobile-app/react-native",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/native-mobile-app/ios",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/native-mobile-app/android",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/native-mobile-app/flutter",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/native-mobile-app/xamarin",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	docLink: "https://docs.authgear.com/get-started/oidc-provider",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	"https://docs.authgear.com/get-started/single-sign-on-with-saml",
+portal/src/graphql/portal/EditOAuthClientScreen.tsx	docLink: "https://docs.authgear.com/get-started/oidc-provider",
+portal/src/graphql/portal/GetStartedScreen/GetStartedScreen.tsx	const DOCS_CUSTOM_UI = "https://docs.authgear.com/customization/custom-ui";
+portal/src/graphql/portal/HookConfigurationScreen.tsx	"https://docs.authgear.com/customization/events-hooks/blocking-events";
+portal/src/graphql/portal/HookConfigurationScreen.tsx	// if (typeof email === "string" && email.endsWith("@authgear.com")) {
+portal/src/graphql/portal/HookConfigurationScreen.tsx	? "https://docs.authgear.com/customization/events-hooks/blocking-events"
+portal/src/graphql/portal/HookConfigurationScreen.tsx	: "https://docs.authgear.com/customization/events-hooks/non-blocking-events"
+portal/src/graphql/portal/PortalAdminsSettings.tsx	"https://www.authgear.com/schedule-demo?utm_source=portal&utm_medium=link&utm_campaign=additional_order";
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/apple",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/google",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/facebook",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/github",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/linkedin",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/enterprise-login-providers/azureadv2",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/enterprise-login-providers/azureadb2c",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/enterprise-login-providers/adfs",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/wechat-web",
+portal/src/graphql/portal/SingleSignOnConfigurationWidget.tsx	"https://docs.authgear.com/authentication-and-access/social-enterprise-login-providers/social-login-providers/wechat-mobile",
+portal/src/graphql/portal/userProfile/model.ts	"https://docs.authgear.com/integration/user-profiles/user-profile";
+portal/src/graphql/portal/userProfile/model.ts	"https://docs.authgear.com/customization/built-in-ui/user-settings";
+
+# ---- HIDDEN: the billing screen, which nothing in the console links to ----
+portal/src/graphql/portal/SubscriptionScreen.tsx	<ExternalLink href="mailto:hello@authgear.com">
+portal/src/graphql/portal/SubscriptionScreen.tsx	const cancelSurveyURL = `https://oursky.typeform.com/authgear-cancel#project_id=${projectID}`;
+portal/src/graphql/portal/SubscriptionScreen.tsx	<a href="mailto:hello@authgear.com" onClick={onDismiss}>
+portal/src/graphql/portal/SubscriptionScreen.tsx	<ExternalLink href="mailto:hello@authgear.com">
+portal/src/graphql/portal/SubscriptionScreen.tsx	<ExternalLink href="mailto:hello@authgear.com">
+portal/src/graphql/portal/SubscriptionScreen.tsx	<a href="mailto:hello@authgear.com" onClick={onDismiss}>
+portal/src/graphql/portal/SubscriptionScreen.tsx	<a href="mailto:hello@authgear.com">
+
+# ---- NOT SHOWN: operators only (command line, server configuration, logs, build paths) ----
+cmd/authgear/background/deps.go	return "authgear"
+cmd/authgear/cmd/cmdaudit/audit.go	OutputPathRelativeToWorkingDirectory: "./cmd/authgear/cmd/cmdaudit/migrations/audit",
+cmd/authgear/cmd/cmdimages/cmddatabase/database.go	OutputPathRelativeToWorkingDirectory: "./cmd/authgear/cmd/cmdimages/cmddatabase/migrations/images",
+cmd/authgear/cmd/cmdinit/init.go	log.Fatalf("cannot write authgear.yaml: %s", err.Error())
+cmd/authgear/cmd/cmdinit/init.go	log.Fatalf("cannot write authgear.secrets.yaml: %s", err.Error())
+cmd/authgear/cmd/cmdsearch/search.go	OutputPathRelativeToWorkingDirectory: "./cmd/authgear/cmd/cmdsearch/migrations/search",
+cmd/authgear/cmd/root.go	Use: "authgear",
+cmd/authgear/config/options.go	Title: "HTTP origin of authgear",
+cmd/authgear/images/server/server.go	logger.Info(ctx, "authgear version", slog.String("version", version.Version))
+cmd/authgear/server/server.go	logger.Info(ctx, "authgear version", slog.String("version", version.Version))
+cmd/portal/cmd/cmdinternal/mcp.go	Short: "Register the portal MCP resource in the portal's Authgear project and enable CIMD. Safe to re-run.",
+cmd/portal/cmd/cmdinternal/migrate_resources_add_select_account.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_example.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_cookie_domain.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_cookie_domain.go	return fmt.Errorf("cannot read public origin from authgear.yaml: %s", appID)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_country_calling_code.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_images_secret.go	return fmt.Errorf("failed decode authgear.secrets.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_jwk_created_at.go	return fmt.Errorf("failed decode authgear.secrets.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_jwks.go	return fmt.Errorf("failed decode authgear.secrets.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_octet_key.go	return fmt.Errorf("failed decode authgear.secrets.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_rate_limits.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_toc_pp_footer.go	const defaultTermsOfServiceLink = "https://www.authgear.com/terms"
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_toc_pp_footer.go	const defaultPrivacyPolicyLink = "https://www.authgear.com/data-privacy"
+cmd/portal/cmd/cmdinternal/migrate_resources_migrate_toc_pp_footer.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_is_first_party.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_is_first_party.go	return fmt.Errorf("cannot read oauth.clients from authgear.yaml: %s", appID)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_is_first_party.go	return fmt.Errorf("cannot read oauth.clients[%d] from authgear.yaml: %s", i, appID)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_web3.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_web3.go	log.Printf("web3 is present in authgear.yaml: %v", appID)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_web3.go	return fmt.Errorf("failed decode authgear.features.yaml: %w", err)
+cmd/portal/cmd/cmdinternal/migrate_resources_remove_web3.go	log.Printf("web3 is present in authgear.features.yaml: %v", appID)
+cmd/portal/cmd/cmdinternal/migrate_secondary_authentication_mode.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/cmd/cobraviper.go	Usage: "The ID of the portal's Authgear project",
+cmd/portal/cmd/cobraviper.go	Usage: "The portal authgear app id",
+cmd/portal/cmd/root.go	Use: "authgear-portal",
+cmd/portal/internal/check.go	return fmt.Errorf("failed decode authgear.yaml: %w", err)
+cmd/portal/internal/check.go	return fmt.Errorf("failed decode authgear.secrets.yaml: %w", err)
+cmd/portal/internal/check.go	return fmt.Errorf("failed decode authgear.features.yaml: %w", err)
+cmd/portal/internal/create.go	return fmt.Errorf("missing authgear.yaml")
+cmd/portal/internal/create.go	return fmt.Errorf("missing authgear.secrets.yaml")
+cmd/portal/internal/create.go	return "", fmt.Errorf("malformed authgear.yaml: %w", err)
+cmd/portal/internal/db.go	"position(? in convert_from(decode(data ->> 'authgear.yaml', 'base64'), 'UTF8')) > 0",
+cmd/portal/internal/mcp_setup.go	return "", fmt.Errorf("authgear.yaml with CIMD enabled is invalid: %w", err)
+cmd/portal/internal/mcp_setup.go	return nil, false, fmt.Errorf("authgear.yaml is not an object")
+cmd/portal/internal/mcp_setup.go	return nil, fmt.Errorf("authgear.yaml: %s is not an object", key)
+cmd/portal/internal/migrate_resources.go	log.Printf("narrowed to %d apps whose authgear.yaml contains %q", len(appIDs), opt.AuthgearYAMLContains)
+cmd/portal/internal/migrate_resources.go	log.Printf("diff of authgear.yaml: %v\n", appID)
+cmd/portal/server/config.go	ctx.Child("AUTHGEAR_CLIENT_ID").EmitErrorMessage("missing authgear client ID")
+cmd/portal/server/config.go	ctx.Child("AUTHGEAR_ENDPOINT").EmitErrorMessage("missing authgear endpoint")
+cmd/portal/server/config.go	ctx.Child("SITEADMIN_AUTHGEAR_APP_ID").EmitErrorMessage("missing siteadmin authgear app ID")
+cmd/portal/server/config.go	ctx.Child("SITEADMIN_AUTHGEAR_ENDPOINT").EmitErrorMessage("missing siteadmin authgear endpoint")
+cmd/portal/server/server.go	var logger = slogutil.NewLogger("authgear-portal")
+cmd/portal/server/server.go	logger.Info(ctx, "authgear-portal version", slog.String("version", version.Version))
+cmd/portal/server/server.go	Name: "authgear-portal",
+embed.go	const RelativePath_resources_authgear = "resources/authgear"
+pkg/lib/config/secret_update_instruction.go	return nil, fmt.Errorf("config: failed to decode OAuthClientCredentials in authgear.secrets.yaml: %w", err)
+pkg/lib/config/secret_update_instruction.go	return nil, fmt.Errorf("config: failed to decode AdminAPIAuthKey in authgear.secrets.yaml: %w", err)
+pkg/lib/endpoints/endpoints.go	panic(fmt.Errorf("SHARED_AUTHGEAR_ENDPOINT is not a valid uri: %w", err))
+pkg/lib/web/embedded_resource.go	const defaultResourceDir = "resources/authgear/generated"
+pkg/portal/session/jwks.go	return "", fmt.Errorf("invalid Authgear endpoint: %q", endpoint)
+pkg/util/otelutil/oteldatabasesql/instrumentation.go	fmt.Fprintf(os.Stderr, "AUTHGEARDEBUG_DATABASE_CONNECTION_WAIT_TIME_TIMEOUT_MILLISECONDS: %v\n", base64.StdEncoding.EncodeToString(stack))

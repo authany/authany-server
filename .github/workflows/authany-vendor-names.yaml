@@ -1,0 +1,31 @@
+name: Authany - Vendor names
+
+# Nothing merged here may show the upstream vendor's name to a customer: the whole tree of the change is
+# scanned (scripts/authany/vendor_names.py, whose baseline lists what may stay).
+#
+# No paths filter on purpose: templates, AuthUI, translations and anything else count, and the deployment
+# repository's upstream-finish.sh expects this check on every pull request.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vendor-names:
+    name: Vendor names
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/authany/test_vendor_names.py
+      - run: python3 scripts/authany/vendor_names.py check
