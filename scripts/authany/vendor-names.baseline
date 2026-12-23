@@ -37,6 +37,9 @@ X-Authgear-User-Id
 X-Authgear-User-Roles
 X-Authgear-User-Verified
 X-Authgear-XHR
+# keys the SDKs put in the baggage header
+authgear_sdk_device_id
+authgear_sdk_user_id
 # JWT claims and OAuth scopes: in every token and authorization request
 https://authgear.com/claims/anonymous/key_id
 https://authgear.com/claims/biometric/device_info
@@ -91,8 +94,6 @@ vnd.authgear.app2app-request
 vnd.authgear.biometric-request
 # Cookies and web storage keys (browser developer tools)
 authgear_web_session
-authgear_sdk_device_id
-authgear_sdk_user_id
 authgear.passkey.webview_check
 authgear-onboarding-survey-v2
 authgear-portal-appearance
