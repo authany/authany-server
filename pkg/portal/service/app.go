@@ -42,8 +42,6 @@ import (
 	"github.com/authgear/authgear-server/pkg/util/template"
 )
 
-const DefaultTermsOfServiceLink string = "https://www.authgear.com/terms"
-const DefaultPrivacyPolicyLink string = "https://www.authgear.com/data-privacy"
 const SecretVisitTokenValidDuration = duration.Short
 const SecretVisitTokenVisibleSecrets string = "visible_secrets"
 
@@ -660,10 +658,10 @@ func (s *AppService) generateResources(appHost string, appID string) (map[string
 	defaultTranslationJSONPath := path.Join(
 		"templates", intl.BuiltinBaseLanguage, template.TranslationJSONName,
 	)
+	// Authany: no default terms or privacy links. The sign-up page shows the
+	// terms line only once the project sets its own.
 	translationJSONObj := map[string]string{
-		"app.name":              appID,
-		"terms-of-service-link": DefaultTermsOfServiceLink,
-		"privacy-policy-link":   DefaultPrivacyPolicyLink,
+		"app.name": appID,
 	}
 	translationJSON, err := json.Marshal(translationJSONObj)
 	if err != nil {
