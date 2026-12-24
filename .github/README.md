@@ -112,7 +112,7 @@ A customer must not see the upstream vendor's name. `scripts/authany/vendor_name
 python3 scripts/authany/vendor_names.py check
 ```
 
-`main` has no branch protection, so a red pull request can still be merged by hand; `upstream-finish.sh` does not merge or release it.
+`main` has no branch protection, so a red pull request can still be merged by hand; `upstream-finish.sh` does not merge or release it. For an urgent upstream update, a person can label that sync pull request `vendor-names-ok`: it is then merged and released although the check is red. The names are then on `main`, so later pull requests stay red until they are removed or listed.
 
 The upstream workflows (`ci-branches.yaml`, `ci-prs.yaml`, `ci-tags.yaml`, `custom-build.yaml`, `mirror.yaml`, `oursky.yaml`, `periodic-check-*.yaml`, `chromatic.yaml`, `authgear-once.yaml`) are kept in the tree untouched so base-release merges never conflict on them, but they are **disabled in the repository's Actions settings**: they are wired for the upstream project: they push images to `quay.io/theauthgear` under upstream's credentials, and their release paths are gated on `github.repository == 'authgear/authgear-server'`, so here they would either fail or do nothing useful. Their build jobs run on ordinary `ubuntu-24.04` runners, so runner size is not the reason. To turn one back on:
 
