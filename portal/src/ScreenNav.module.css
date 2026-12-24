@@ -82,7 +82,7 @@
   padding-left: calc(var(--space-2) + 18px + var(--space-2));
 }
 
-/* Mobile drawer footer links (Docs / Schedule a demo) */
+/* Mobile drawer footer links (Docs) */
 .userActions {
   @apply flex flex-col;
   gap: var(--space-4);
