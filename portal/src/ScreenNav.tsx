@@ -5,7 +5,6 @@ import { useParams, useLocation, useNavigate } from "react-router-dom";
 import {
   AvatarIcon,
   BarChartIcon,
-  CalendarIcon,
   ChevronRightIcon,
   CodeIcon,
   CubeIcon,
@@ -30,7 +29,6 @@ import {
   ScreenNavQueryDocument,
 } from "./graphql/portal/query/screenNavQuery.generated";
 import { usePortalClient } from "./graphql/portal/apollo";
-import { useViewerQuery } from "./graphql/portal/query/viewerQuery";
 import { useAppFeatures } from "./hook/useAppFeatures";
 import { AppFeature } from "./appFeatures";
 import styles from "./ScreenNav.module.css";
@@ -159,7 +157,6 @@ const ScreenNav: React.VFC<ScreenNavProps> = function ScreenNav(props) {
   const navigate = useNavigate();
   const { renderToString } = useContext(Context);
   const { pathname } = useLocation();
-  const { viewer } = useViewerQuery();
   const client = usePortalClient();
   const queryResult = useQuery<ScreenNavQueryQuery>(ScreenNavQueryDocument, {
     client,
@@ -495,24 +492,8 @@ const ScreenNav: React.VFC<ScreenNavProps> = function ScreenNav(props) {
 
   const capture = useCapture();
 
-  // eslint-disable-next-line react-hooks/preserve-manual-memoization
-  const scheduleDemoLink = useMemo(() => {
-    const url = new URL("https://www.authgear.com/schedule-demo");
-    if (viewer?.email) {
-      url.searchParams.append("email", viewer.email);
-    }
-    if (viewer?.formattedName) {
-      url.searchParams.append("name", viewer.formattedName);
-    }
-    return url.toString();
-  }, [viewer?.email, viewer?.formattedName]);
-
   const onClickDocs = useCallback(() => {
     capture("header.clicked-docs");
-  }, [capture]);
-
-  const onClickContactUs = useCallback(() => {
-    capture("header.clicked-contact_us");
   }, [capture]);
 
   const renderLink = (item: NavLink, isChild: boolean) => {
@@ -585,25 +566,16 @@ const ScreenNav: React.VFC<ScreenNavProps> = function ScreenNav(props) {
       </nav>
       {mobileView ? (
         <div className={styles.userActions}>
+          {/* Authany: same as the desktop header, our own documentation only */}
           <a
             className={styles.userActionItem}
-            href="https://docs.authgear.com/"
+            href="https://docs.authany.com/"
             target="_blank"
             rel="noreferrer"
             onClick={onClickDocs}
           >
             <FileTextIcon className={styles.userActionIcon} />
             {renderToString("ScreenHeader.links.documentation")}
-          </a>
-          <a
-            className={styles.userActionItem}
-            href={scheduleDemoLink}
-            target="_blank"
-            rel="noreferrer"
-            onClick={onClickContactUs}
-          >
-            <CalendarIcon className={styles.userActionIcon} />
-            {renderToString("ScreenHeader.links.schedule-demo")}
           </a>
         </div>
       ) : null}
