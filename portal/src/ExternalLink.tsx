@@ -20,6 +20,13 @@ const UPSTREAM_LINK =
 // they fall back to plain text like any other vendor link.
 const UPSTREAM_DOCS = /^https?:\/\/docs\.authgear\.com(\/[^#?]*)?([#?].*)?$/i;
 
+// Authany: the Custom Text screen links to the built-in text of the running
+// build in the upstream repository, by commit. Our commits do not exist there;
+// docs.authany.com publishes the same list.
+const BUILTIN_TEXT = /\/templates\/[^/]+\/translation\.json$/i;
+const TRANSLATION_KEYS_PATH =
+  "/customization/ui-customization/translation-keys/";
+
 export function isUpstreamLink(href: string | undefined): boolean {
   return href != null && UPSTREAM_LINK.test(href);
 }
@@ -29,6 +36,9 @@ export function mapUpstreamDocsLink(
 ): string | undefined {
   if (href == null) {
     return undefined;
+  }
+  if (isUpstreamLink(href) && BUILTIN_TEXT.test(href)) {
+    return AUTHANY_DOCS_ORIGIN + TRANSLATION_KEYS_PATH;
   }
   const m = UPSTREAM_DOCS.exec(href);
   if (m == null) {
